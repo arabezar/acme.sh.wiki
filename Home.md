@@ -51,6 +51,7 @@ Since deploying cert (next step) sometimes is not working properly yet you would
     if [ -z "$updated" ]; then
       synodsmnotify <syno_user_to_be_notified> "Let's Encrypt cert was updated" "$response"
     fi
+*) don't forget to replace `<syno_user_to_be_notified>` with existing Synology user
 ## 5. Deploying cert
 And at last the cert should be deployed to all modules. This can be done by adding another periodical task (e.g. monthly).
 Go to Control Panel -> Task Scheduler and add the new task with the name 'Lets Encrypt Deploy Cert' (run as root):
