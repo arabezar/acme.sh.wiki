@@ -7,7 +7,7 @@ Below you can find a short list for issuing, updating and deploying wildcard cer
 ## 1. Requirements
 * Synology DNS Server package installed and running
 * Git (can be installed with Git Server package)
-* acme.sh is installed and running from Synology NAS
+* acme.sh is installed and running on Synology NAS
 ## 2. Installing acme.sh
 Open SSH client's terminal, go to any folder with write access permissions (e.g. /tmp or ~ folder), download and install acme.sh:
 
