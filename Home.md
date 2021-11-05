@@ -41,13 +41,15 @@ Go to Control Panel -> Task Scheduler and add the new task with the name 'Lets E
     export LE_WORKING_DIR="/usr/local/acme.sh"
     export LE_CONFIG_HOME="/usr/local/acme.sh/data"
     /usr/local/acme.sh/acme.sh --config-home /usr/local/acme.sh/data --renew-all
-Since deploying cert (next step) is not working properly yet you would like to be informed when the cert is updated. So you need to replace the last script line with the following:
+Since deploying cert (next step) sometimes is not working properly yet you would like to be informed with Synology notification panel when the cert is updated. So you need to replace the script with the following:
 
+    export LE_WORKING_DIR="/usr/local/acme.sh"
+    export LE_CONFIG_HOME="/usr/local/acme.sh/data"
     response=$(/usr/local/acme.sh/acme.sh --config-home /usr/local/acme.sh/data --renew-all)
     echo "$response"
     updated=$(echo "$response" | grep "Skipped")
     if [ -z "$updated" ]; then
-      synodsmnotify <admin_user> "Let's Encrypt cert was updated" "$response"
+      synodsmnotify <syno_user_to_be_notified> "Let's Encrypt cert was updated" "$response"
     fi
 ## 5. Deploying cert
 And at last the cert should be deployed to all modules. This can be done by adding another periodical task (e.g. monthly).
