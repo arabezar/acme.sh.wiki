@@ -41,7 +41,7 @@ Go to Control Panel -> Task Scheduler and add the new task with the name 'Lets E
     export LE_WORKING_DIR="/usr/local/acme.sh"
     export LE_CONFIG_HOME="/usr/local/acme.sh/data"
     /usr/local/acme.sh/acme.sh --config-home /usr/local/acme.sh/data --renew-all
-Since deploying cert (next step) sometimes is not working properly yet you would like to be informed with Synology notification panel when the cert is updated. So you need to replace the script with the following:
+Since deploying cert (next step) sometimes is not working properly yet you would like to be informed with Synology notification panel when the cert is updated. So you need to replace lines above with the following:
 
     export LE_WORKING_DIR="/usr/local/acme.sh"
     export LE_CONFIG_HOME="/usr/local/acme.sh/data"
